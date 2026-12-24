@@ -3,7 +3,7 @@
   "displayName": "NeonCrew (8-Agent Shared Board Team)",
   "version": "1.0.0",
   "description": "Unified 8-agent software delivery team (Pico, Dottie, Kite, Moss, Fizz, Zeph, Echo, Inky) coordinating research, design, code, review, QA, deploy prep, monitoring, and releases on one shared board (/neon-crew).",
-  "logo": "assets/logo.svg",
+  "logo": "assets/icon.png",
   "author": "Curated from @jonson_coder",
   "homepage": "https://github.com/eugmars825/agy-neon-crew",
   "repository": "https://github.com/eugmars825/agy-neon-crew",

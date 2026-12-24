@@ -1,10 +1,29 @@
-# NeonCrew (8-Agent Shared Board Team)
+<p align="center">
+  <img src="assets/icon.png" alt="NeonCrew Icon" width="96" height="96" />
+</p>
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue?style=flat)](https://github.com/eugmars825/agy-neon-crew/releases/tag/v1.0.0)
-[![Antigravity Plugin](https://img.shields.io/badge/Antigravity-plugin-1f2937?style=flat)](https://github.com/eugmars825/agy-neon-crew)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat)](LICENSE)
+<h1 align="center">NeonCrew</h1>
 
-Packages the **8-agent NeonCrew software delivery team** (Pico, Dottie, Kite, Moss, Fizz, Zeph, Echo, Inky) onto one shared board (`.neon-crew/board.json` + `.neon-crew/BOARD.md`), complete with tool preflight, atomic board CLI, and a `run_workflow` orchestrator.
+<p align="center">
+  <strong>Unified 8-agent software delivery team coordinating research, design, code, review, QA, deploy prep, releases, and monitoring on one shared board (<code>/neon-crew</code>).</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/eugmars825/agy-neon-crew/releases/tag/v1.0.0"><strong>Download Release (v1.0.0)</strong></a>
+  ·
+  <a href="#commands--contents"><strong>Commands</strong></a>
+  ·
+  <a href="#installation"><strong>Install Guide</strong></a>
+  ·
+  <a href="LICENSE"><strong>MITNC-1.0</strong></a>
+</p>
+
+<p align="center">
+  <img src="assets/preview.png" alt="NeonCrew 8-agent delivery topology diagram showing Pico, Dottie, Kite, Moss, Fizz, Zeph, Inky, and Echo with the hotfix bounce loop back to Kite" width="880" /><br />
+  <em>Shared-board delivery pipeline: supports <code>starter</code> (3-agent) and <code>full</code> (8-agent) modes with a bounded hotfix bounce loop back to Kite.</em>
+</p>
+
+---
 
 ## Sources & Attribution
 
