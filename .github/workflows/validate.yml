@@ -1,0 +1,55 @@
+name: Validate Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate plugin manifest, skills, logo, and Python scripts
+        run: |
+          python3 -B - <<'EOF'
+          import ast, json, pathlib, re
+
+          root = pathlib.Path(".")
+          allowed = {
+              "name", "displayName", "version", "description", "logo",
+              "suggestedPrompts", "author", "homepage", "repository", "disabled",
+          }
+          kebab = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+          pj_raw = (root / "plugin.json").read_bytes()
+          assert not pj_raw.startswith(b"\xef\xbb\xbf"), "plugin.json must not have a UTF-8 BOM"
+          pj = json.loads(pj_raw.decode("utf-8"))
+          extra = set(pj.keys()) - allowed
+          assert not extra, f"Unknown plugin.json keys: {extra}"
+          assert kebab.match(pj["name"]), f"Invalid plugin name: {pj['name']}"
+
+          logo = root / pj["logo"]
+          assert logo.is_file() and logo.read_text(encoding="utf-8").lstrip().startswith("<svg"), f"Invalid logo: {logo}"
+
+          skills = sorted(d for d in (root / "skills").iterdir() if d.is_dir())
+          assert skills, "No skills found"
+          for sdir in skills:
+              assert kebab.match(sdir.name), f"Skill dir must be kebab-case: {sdir.name}"
+              sm = sdir / "SKILL.md"
+              txt = sm.read_text(encoding="utf-8")
+              m = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", txt, re.S)
+              assert m, f"Missing YAML frontmatter in {sm}"
+              fm = m.group(1)
+              nm = re.search(r"^name:\s*(.+?)\s*$", fm, re.M)
+              assert nm and nm.group(1).strip('"\'') == sdir.name, f"Frontmatter name mismatch in {sm}"
+              assert re.search(r"^description:\s*.+", fm, re.M), f"Missing description in {sm}"
+
+          for py in sorted(root.rglob("*.py")):
+              ast.parse(py.read_text(encoding="utf-8"), filename=str(py))
+
+          print(f"OK: {pj['name']} v{pj['version']} ({len(skills)} skill(s))")
+          EOF

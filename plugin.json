@@ -1,0 +1,15 @@
+{
+  "name": "neon-crew",
+  "displayName": "NeonCrew (8-Agent Shared Board Team)",
+  "version": "1.0.0",
+  "description": "Unified 8-agent software delivery team (Pico, Dottie, Kite, Moss, Fizz, Zeph, Echo, Inky) coordinating research, design, code, review, QA, deploy prep, monitoring, and releases on one shared board (/neon-crew).",
+  "logo": "assets/logo.svg",
+  "author": "Curated from @jonson_coder",
+  "homepage": "https://github.com/eugmars825/agy-neon-crew",
+  "repository": "https://github.com/eugmars825/agy-neon-crew",
+  "suggestedPrompts": [
+    "/neon-crew run starter mode (Kite -> Fizz -> Echo) to implement and verify my feature",
+    "/neon-crew run tool preflight and initialize the shared board for this workspace",
+    "/neon-crew coordinate the full 8-agent delivery loop with hotfix bounce tracking"
+  ]
+}
