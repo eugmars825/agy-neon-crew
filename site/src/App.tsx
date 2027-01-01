@@ -175,7 +175,7 @@ export function App() {
       <footer className="site-footer">
         <div className="f2-container footer-inner">
           <div><strong>NeonCrew</strong> is licensed under <a className="inline-link" href="https://github.com/eugmars825/agy-neon-crew/blob/main/LICENSE">MITNC-1.0</a>. Architecture curated from <a className="inline-link" href="https://x.com/jonson_coder/status/2132138303201919478">@jonson_coder</a>.</div>
-          <div className="footer-links"><a className="inline-link" href="https://eugmars825.github.io/">All Projects</a><a className="inline-link" href="https://github.com/eugmars825/agy-neon-crew">GitHub Repo</a><a className="inline-link" href="https://eugmars825.github.io/robots.txt">robots.txt</a></div>
+          <div className="footer-links"><a className="inline-link" href="https://eugmars.pages.dev/">All Projects</a><a className="inline-link" href="https://github.com/eugmars825/agy-neon-crew">GitHub Repo</a><a className="inline-link" href="/robots.txt">robots.txt</a></div>
         </div>
       </footer>
     </>
